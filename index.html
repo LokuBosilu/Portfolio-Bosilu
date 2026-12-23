@@ -1136,7 +1136,8 @@
         align-items: start;
       }
       .stack-label { grid-column: span 3 / span 3; }
-      .stack-tags { grid-column: span 9 / span 9; }
+      .stack-tags,
+      .stack-tags-wide { grid-column: span 9 / span 9; }
     }
 
     .stack-tags {
@@ -1351,6 +1352,202 @@
       transform: scale(1);
     }
 
+    /* Photo inside the spotlight panel */
+    .spotlight-photo {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 420ms ease-out, visibility 0s linear 420ms;
+    }
+
+    .spotlight-photo.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 420ms ease-out;
+    }
+
+    /* Honours & events rows */
+    .record-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .record-list li:first-child { padding-top: 0; }
+
+    .record-what {
+      max-width: 60ch;
+      font-size: 1.375rem;
+      line-height: 1.35;
+      color: var(--foreground);
+    }
+
+    .record-when {
+      flex-shrink: 0;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+      text-align: right;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    @media (max-width: 639px) {
+      .record-list--stacked li {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .record-list--stacked .record-when { text-align: left; }
+    }
+
+    /* =========================================
+       GALLERY
+    ========================================= */
+    .gallery-grid {
+      margin-top: 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .gallery-item {
+      flex: var(--r) 1 calc(var(--r) * var(--row));
+      --row: 16.5rem;
+    }
+
+    @media (max-width: 1024px) { .gallery-item { --row: 12.5rem; } }
+    @media (max-width: 640px) {
+      .gallery-grid { gap: 0.5rem; }
+      .gallery-item { --row: 7.6rem; }
+    }
+
+    .gallery-btn {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--r);
+      overflow: hidden;
+      border-radius: 0.125rem;
+      background: var(--surface);
+    }
+
+    .gallery-btn:focus-visible,
+    .lightbox button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 3rem 1rem 0.9rem;
+      background: linear-gradient(to bottom, transparent, rgba(8, 8, 10, 0.88));
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      text-align: left;
+      color: var(--foreground);
+      opacity: 0;
+      transition: opacity 280ms ease-out;
+    }
+
+    .gallery-btn:focus-visible .gallery-caption { opacity: 1; }
+    .gallery-btn:focus-visible .media-veil { opacity: 0; }
+
+    @media (hover: hover) and (min-width: 769px) {
+      .gallery-btn:hover .gallery-caption { opacity: 1; }
+    }
+
+    .gallery-credits {
+      margin-top: 2rem;
+      max-width: 90ch;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      border: none;
+      padding: 4.5rem var(--gutter) 1.5rem;
+      background: rgba(8, 8, 10, 0.96);
+      color: var(--foreground);
+    }
+
+    .lightbox:focus { outline: none; }
+
+    .lightbox[open] {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .lightbox::backdrop { background: rgba(8, 8, 10, 0.8); }
+
+    .lightbox-img {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      object-fit: contain;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .lightbox-text {
+      font-size: 1.0625rem;
+      line-height: 1.4;
+    }
+
+    .lightbox-count {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .lightbox-nav {
+      display: flex;
+      flex-shrink: 0;
+      gap: 0.5rem;
+    }
+
+    .lightbox-btn {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-strong);
+      border-radius: 9999px;
+      font-size: 1.125rem;
+      line-height: 1;
+      color: var(--foreground);
+      background: rgba(8, 8, 10, 0.55);
+      transition: color 240ms ease, border-color 240ms ease;
+    }
+
+    .lightbox-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: var(--gutter);
+    }
+
     /* =========================================
        9) CONTACT FOOTER
     ========================================= */
@@ -1530,6 +1727,7 @@
         <li><a href="#projects" class="nav-link" data-scroll>Projects</a></li>
         <li><a href="#impact" class="nav-link" data-scroll>Impact</a></li>
         <li><a href="#leadership" class="nav-link" data-scroll>Leadership</a></li>
+        <li><a href="#gallery" class="nav-link" data-scroll>Gallery</a></li>
         <li><a href="#contact" class="nav-link" data-scroll>Contact</a></li>
       </ul>
 
@@ -1555,6 +1753,7 @@
       <li class="mobile-menu-item"><a href="#projects" class="mobile-menu-link" data-scroll>Projects</a></li>
       <li class="mobile-menu-item"><a href="#impact" class="mobile-menu-link" data-scroll>Impact</a></li>
       <li class="mobile-menu-item"><a href="#leadership" class="mobile-menu-link" data-scroll>Leadership</a></li>
+      <li class="mobile-menu-item"><a href="#gallery" class="mobile-menu-link" data-scroll>Gallery</a></li>
       <li class="mobile-menu-item"><a href="#contact" class="mobile-menu-link" data-scroll>Contact</a></li>
     </ul>
   </div>
@@ -1683,7 +1882,7 @@
             Systems built for impact.
           </h2>
         </div>
-        <p class="section-counter">04 / Builds</p>
+        <p class="section-counter">08 / Builds</p>
       </div>
 
       <ul class="projects-grid">
@@ -1771,7 +1970,7 @@
               <div>
                 <h3 class="project-name">Kinfit (LongLife Mirror)</h3>
                 <p class="project-blurb">
-                  Low-cost, privacy-preserving smartphone exercise safety system currently being built with AI agents and LLMs — designed for on-device movement checks, Sinhala, Tamil, and English voice cues, and trainer flag queues for gym members and osteoarthritis care.
+                  Low-cost, privacy-preserving smartphone exercise safety system currently being built with AI agents and LLMs — designed for on-device movement checks, Sinhala, Tamil, and English voice cues, and trainer flag queues for gym members and osteoarthritis care. I lead the team of five and the AI work. Not a medical device.
                 </p>
                 <div class="project-links">
                   <a
@@ -1820,8 +2019,18 @@
               <div>
                 <h3 class="project-name">Araksha (Silent Node)</h3>
                 <p class="project-blurb">
-                  Weekly 4-week-ahead dengue risk forecasting tool for Sri Lanka's 25 districts and Kalmunai health zone — built with Python and AI-agent workflows around weather/climate lags and rolling backtests.
+                  Weekly 4-week-ahead dengue risk forecasting tool for Sri Lanka's 25 districts and Kalmunai health zone — built with Python and AI-agent workflows around weather/climate lags and rolling backtests. Co-authored with a friend. Two weeks ahead, its error was 26.8% lower than the usual seasonal pattern (2022–2024).
                 </p>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/LokuBosilu/Araksha"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="project-repo-link"
+                  >
+                    View Repository ↗
+                  </a>
+                </div>
               </div>
               <div class="project-right">
                 <p class="project-year">2026</p>
@@ -1880,7 +2089,247 @@
             <p class="project-category">UN SDG 11 · HTML5 · CSS3 · JavaScript</p>
           </article>
         </li>
+
+        <!-- 05: Serandians Origins -->
+        <li class="reveal-block reveal-block--card" data-reveal data-delay="0">
+          <article class="group">
+            <figure class="media-figure project-media">
+              <div class="media-placeholder">
+                <div class="media-placeholder-top">
+                  <span>05 / Web Application</span>
+                  <span class="media-placeholder-tag">Client</span>
+                </div>
+                <p class="media-placeholder-title">Serandians</p>
+                <p class="media-placeholder-sub">TypeScript · React · Three.js · Express</p>
+              </div>
+              <img
+                src="./project-serandians.jpg"
+                alt="Serandians Origins online rice shop shown on a laptop and a phone"
+                class="media-img"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="media-veil" aria-hidden="true"></div>
+              <div class="media-glow" aria-hidden="true"></div>
+              <div class="media-vignette" aria-hidden="true"></div>
+            </figure>
+
+            <div class="project-meta-row">
+              <div>
+                <h3 class="project-name">Serandians Origins</h3>
+                <p class="project-blurb">
+                  Online shop for a client selling Sri Lankan rice and homemade food, set inside a 3D rice store. About 7,000 grains of rice are drawn live, and orders go straight to the owner on WhatsApp.
+                </p>
+                <div class="project-links">
+                  <a
+                    href="https://serandians.vercel.app/"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="project-repo-link"
+                  >
+                    View Live Site ↗
+                  </a>
+                  <a
+                    href="https://github.com/LokuBosilu/Serandians-Page"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="project-repo-link"
+                  >
+                    View Repository ↗
+                  </a>
+                </div>
+              </div>
+              <div class="project-right">
+                <p class="project-year">2026</p>
+                <p class="project-outcome">Client Site</p>
+              </div>
+            </div>
+            <p class="project-category">TypeScript · React · Three.js · Express</p>
+          </article>
+        </li>
+
+        <!-- 06: Lanka Trek -->
+        <li class="reveal-block reveal-block--card" data-reveal data-delay="120">
+          <article class="group">
+            <figure class="media-figure project-media">
+              <div class="media-placeholder">
+                <div class="media-placeholder-top">
+                  <span>06 / Web Application</span>
+                  <span class="media-placeholder-tag">Client</span>
+                </div>
+                <p class="media-placeholder-title">Lanka Trek</p>
+                <p class="media-placeholder-sub">TypeScript · React · Three.js · Express</p>
+              </div>
+              <img
+                src="./project-lankatrek.jpg"
+                alt="Lanka Trek trekking website shown on a laptop and a phone"
+                class="media-img"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="media-veil" aria-hidden="true"></div>
+              <div class="media-glow" aria-hidden="true"></div>
+              <div class="media-vignette" aria-hidden="true"></div>
+            </figure>
+
+            <div class="project-meta-row">
+              <div>
+                <h3 class="project-name">Lanka Trek</h3>
+                <p class="project-blurb">
+                  Trekking company site for a client, where visitors walk the Knuckles range before they book. The mountains are shaped from satellite height data, with 47 treks and tours to choose from.
+                </p>
+                <div class="project-links">
+                  <a
+                    href="https://lankatrek.vercel.app/"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="project-repo-link"
+                  >
+                    View Live Site ↗
+                  </a>
+                  <a
+                    href="https://github.com/LokuBosilu/LankaTrek"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="project-repo-link"
+                  >
+                    View Repository ↗
+                  </a>
+                </div>
+              </div>
+              <div class="project-right">
+                <p class="project-year">2026</p>
+                <p class="project-outcome">Client Site</p>
+              </div>
+            </div>
+            <p class="project-category">TypeScript · React · Three.js · Express</p>
+          </article>
+        </li>
+
+        <!-- 07: IEEE CIS of IIT -->
+        <li class="reveal-block reveal-block--card" data-reveal data-delay="0">
+          <article class="group">
+            <figure class="media-figure project-media">
+              <div class="media-placeholder">
+                <div class="media-placeholder-top">
+                  <span>07 / Web Platform</span>
+                  <span class="media-placeholder-tag">Official Site</span>
+                </div>
+                <p class="media-placeholder-title">IEEE CIS</p>
+                <p class="media-placeholder-sub">TypeScript · React · Three.js · Tailwind CSS</p>
+              </div>
+              <img
+                src="./project-cis.jpg"
+                alt="IEEE CIS of IIT chapter website shown on a laptop and a phone"
+                class="media-img"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="media-veil" aria-hidden="true"></div>
+              <div class="media-glow" aria-hidden="true"></div>
+              <div class="media-vignette" aria-hidden="true"></div>
+            </figure>
+
+            <div class="project-meta-row">
+              <div>
+                <h3 class="project-name">IEEE CIS of IIT</h3>
+                <p class="project-blurb">
+                  Official website of the IEEE Computational Intelligence Society at IIT. I am its Web Master for 2026/27, and every commit on the site is mine.
+                </p>
+                <div class="project-links">
+                  <a
+                    href="https://ieee-cis-of-iit.vercel.app/"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="project-repo-link"
+                  >
+                    View Live Site ↗
+                  </a>
+                  <a
+                    href="https://github.com/LokuBosilu/CIS"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="project-repo-link"
+                  >
+                    View Repository ↗
+                  </a>
+                </div>
+              </div>
+              <div class="project-right">
+                <p class="project-year">2026</p>
+                <p class="project-outcome">Web Master</p>
+              </div>
+            </div>
+            <p class="project-category">TypeScript · React · Three.js · Tailwind CSS</p>
+          </article>
+        </li>
+
+        <!-- 08: Ravana -->
+        <li class="reveal-block reveal-block--card" data-reveal data-delay="120">
+          <article class="group">
+            <figure class="media-figure project-media">
+              <div class="media-placeholder">
+                <div class="media-placeholder-top">
+                  <span>08 / Browser Game</span>
+                  <span class="media-placeholder-tag">16 Levels</span>
+                </div>
+                <p class="media-placeholder-title">Ravana</p>
+                <p class="media-placeholder-sub">JavaScript · Three.js · Capacitor</p>
+              </div>
+              <img
+                src="./project-ravana.jpg"
+                alt="Ravana puzzle adventure game shown on a laptop and a phone"
+                class="media-img"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="media-veil" aria-hidden="true"></div>
+              <div class="media-glow" aria-hidden="true"></div>
+              <div class="media-vignette" aria-hidden="true"></div>
+            </figure>
+
+            <div class="project-meta-row">
+              <div>
+                <h3 class="project-name">Ravana</h3>
+                <p class="project-blurb">
+                  The story of Ravana told as a puzzle adventure in 16 levels. It plays in the browser and is packed for Android.
+                </p>
+                <div class="project-links">
+                  <a
+                    href="https://lokubosilu.github.io/Hela/"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="project-repo-link"
+                  >
+                    Play It Now ↗
+                  </a>
+                  <a
+                    href="https://github.com/LokuBosilu/Hela"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    class="project-repo-link"
+                  >
+                    View Repository ↗
+                  </a>
+                </div>
+              </div>
+              <div class="project-right">
+                <p class="project-year">2026</p>
+                <p class="project-outcome">Game</p>
+              </div>
+            </div>
+            <p class="project-category">JavaScript · Three.js · Capacitor</p>
+          </article>
+        </li>
       </ul>
+
+      <div class="stack-strip reveal-block" data-reveal>
+        <p class="eyebrow stack-label">Also Built</p>
+        <ul class="record-list record-list--stacked stack-tags-wide">
+          <li><span class="record-what">Laya Art Gallery, an online art gallery made with Next.js and Firebase Studio</span><span class="record-when">2025</span></li>
+          <li><span class="record-what">Code Trail, lessons that teach Python, TypeScript and Java</span></li>
+        </ul>
+      </div>
     </section>
 
     <!-- 7) IMPACT & TECHNICAL STACK -->
@@ -1900,8 +2349,8 @@
           <dt class="impact-label">Sri Lankan health units modeled in Araksha</dt>
         </div>
         <div class="impact-cell reveal-block" data-reveal data-delay="110">
-          <dd class="impact-value">04</dd>
-          <dt class="impact-label">Core builds across health, ML, and web</dt>
+          <dd class="impact-value">08</dd>
+          <dt class="impact-label">Core builds across health, ML, web, and games</dt>
         </div>
         <div class="impact-cell reveal-block" data-reveal data-delay="220">
           <dd class="impact-value">2022</dd>
@@ -1921,9 +2370,28 @@
           <li class="stack-tag">HTML5</li>
           <li class="stack-tag">CSS3</li>
           <li class="stack-tag">JavaScript</li>
+          <li class="stack-tag">TypeScript</li>
+          <li class="stack-tag">React</li>
+          <li class="stack-tag">Next.js</li>
+          <li class="stack-tag">Three.js</li>
+          <li class="stack-tag">Tailwind CSS</li>
+          <li class="stack-tag">Node.js</li>
+          <li class="stack-tag">Express</li>
+          <li class="stack-tag">Spring Boot</li>
+          <li class="stack-tag">PHP</li>
+          <li class="stack-tag">Flutter</li>
+          <li class="stack-tag">MediaPipe</li>
+          <li class="stack-tag">Supabase</li>
+          <li class="stack-tag">Firebase</li>
+          <li class="stack-tag">MySQL</li>
+          <li class="stack-tag">PostgreSQL</li>
+          <li class="stack-tag">MongoDB</li>
           <li class="stack-tag">JSON</li>
           <li class="stack-tag">REST APIs</li>
           <li class="stack-tag">Git</li>
+          <li class="stack-tag">Docker</li>
+          <li class="stack-tag">Figma</li>
+          <li class="stack-tag">Zapier</li>
           <li class="stack-tag">AI Agents &amp; LLMs</li>
         </ul>
       </div>
@@ -2001,12 +2469,228 @@
                 <p class="media-placeholder-title" id="spot-ph-title">IET</p>
                 <p class="media-placeholder-sub" id="spot-ph-sub">Vice Chair</p>
               </div>
+              <img
+                src="./gallery/spotlight-iet.webp"
+                alt="Bosilu speaking at the podium at Ascend, IET On Campus IIT"
+                class="media-img spotlight-photo is-active"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <img
+                src="./gallery/spotlight-ieee.webp"
+                alt="Bosilu at The Inception, IEEE CIS of IIT"
+                class="media-img spotlight-photo"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <img
+                src="./gallery/spotlight-court.webp"
+                alt="Inter House Basketball Tournament at IIT"
+                class="media-img spotlight-photo"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <img
+                src="./gallery/spotlight-ananda.webp"
+                alt="Bosilu at the Ananda College Mathematics Society evening, 2026"
+                class="media-img spotlight-photo"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <div class="media-veil" aria-hidden="true"></div>
               <div class="media-glow" aria-hidden="true"></div>
               <div class="media-vignette" aria-hidden="true"></div>
             </figure>
           </div>
         </div>
       </div>
+
+      <div class="stack-strip reveal-block" data-reveal>
+        <p class="eyebrow stack-label">Honors</p>
+        <ul class="record-list stack-tags-wide">
+          <li><span class="record-what">All-Island U-20 Basketball, 1st Runner-Up</span><span class="record-when">2022</span></li>
+          <li><span class="record-what">Mora University Basketball League, 2nd Runner-Up</span><span class="record-when">2026</span></li>
+          <li><span class="record-what">School Colors for basketball, Ananda College</span><span class="record-when">2022</span></li>
+          <li><span class="record-what">Western Province Colors</span></li>
+          <li><span class="record-what">IET “Certificate for outstanding and valued contribution as a volunteer”</span><span class="record-when">2026</span></li>
+          <li><span class="record-what">Recognized on stage at the IET President’s Visit</span><span class="record-when">2026</span></li>
+        </ul>
+      </div>
+
+      <div class="stack-strip reveal-block" data-reveal>
+        <p class="eyebrow stack-label">Events</p>
+        <ul class="record-list record-list--stacked stack-tags-wide">
+          <li><span class="record-what">Cipher, Summer School, and the annual dansal at IIT</span><span class="record-when">Organized</span></li>
+          <li><span class="record-what">IET international conference</span><span class="record-when">Organizing Committee</span></li>
+          <li><span class="record-what">IET President’s Visit and IEEE CIS Model X</span><span class="record-when">Volunteered</span></li>
+          <li><span class="record-what">IET Fellowship Night and IET Young Professionals AGM</span><span class="record-when">Took Part</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section-pad">
+      <div class="section-header-row">
+        <div>
+          <p class="eyebrow">Gallery</p>
+          <h2 class="section-heading section-heading--compact" data-split-lines>
+            On stage, on campus, on court.
+          </h2>
+        </div>
+        <p class="section-counter">21 / Photos</p>
+      </div>
+
+      <ul class="gallery-grid">
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.5038">
+          <button type="button" class="gallery-btn group" data-full="./gallery/iet-president-stage.webp">
+            <img src="./gallery/iet-president-stage-m.webp" alt="On stage at the IET President’s Visit, 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">On stage at the IET President’s Visit, 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 0.6663">
+          <button type="button" class="gallery-btn group" data-full="./gallery/discus-release.webp">
+            <img src="./gallery/discus-release-m.webp" alt="Discus, Inter House Sportsmeet 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Discus, Inter House Sportsmeet 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.4986">
+          <button type="button" class="gallery-btn group" data-full="./gallery/iet-podium.webp">
+            <img src="./gallery/iet-podium-m.webp" alt="Speaking at Ascend, IET On Campus IIT" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Speaking at Ascend, IET On Campus IIT</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 0.7500">
+          <button type="button" class="gallery-btn group" data-full="./gallery/wso2-visit.webp">
+            <img src="./gallery/wso2-visit-m.webp" alt="Field visit to WSO2 with the IEEE Student Branch of IIT" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Field visit to WSO2 with the IEEE Student Branch of IIT</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.5009">
+          <button type="button" class="gallery-btn group" data-full="./gallery/inter-house-basketball.webp">
+            <img src="./gallery/inter-house-basketball-m.webp" alt="Inter House Basketball Tournament, IIT" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Inter House Basketball Tournament, IIT</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.5009">
+          <button type="button" class="gallery-btn group" data-full="./gallery/iet-yp-award.webp">
+            <img src="./gallery/iet-yp-award-m.webp" alt="IET Young Professionals volunteer certificate, December 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">IET Young Professionals volunteer certificate, December 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.5006">
+          <button type="button" class="gallery-btn group" data-full="./gallery/cis-badge.webp">
+            <img src="./gallery/cis-badge-m.webp" alt="Receiving the Web Master pin at The Inception, IEEE CIS" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Receiving the Web Master pin at The Inception, IEEE CIS</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.5000">
+          <button type="button" class="gallery-btn group" data-full="./gallery/shot-put.webp">
+            <img src="./gallery/shot-put-m.webp" alt="Shot put, Inter House Sportsmeet 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Shot put, Inter House Sportsmeet 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 0.6664">
+          <button type="button" class="gallery-btn group" data-full="./gallery/cis-portrait.webp">
+            <img src="./gallery/cis-portrait-m.webp" alt="The Inception, IEEE CIS of IIT" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">The Inception, IEEE CIS of IIT</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.4990">
+          <button type="button" class="gallery-btn group" data-full="./gallery/iet-exco.webp">
+            <img src="./gallery/iet-exco-m.webp" alt="The Ascend team, IET On Campus IIT" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">The Ascend team, IET On Campus IIT</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 0.7500">
+          <button type="button" class="gallery-btn group" data-full="./gallery/gamini-house.webp">
+            <img src="./gallery/gamini-house-m.webp" alt="Gamini House, 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Gamini House, 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.5009">
+          <button type="button" class="gallery-btn group" data-full="./gallery/mubl.webp">
+            <img src="./gallery/mubl-m.webp" alt="Mora University Basketball League, 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Mora University Basketball League, 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.4995">
+          <button type="button" class="gallery-btn group" data-full="./gallery/maths-evening.webp">
+            <img src="./gallery/maths-evening-m.webp" alt="Ananda College Mathematics Society evening, 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Ananda College Mathematics Society evening, 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.5009">
+          <button type="button" class="gallery-btn group" data-full="./gallery/iet-chairs.webp">
+            <img src="./gallery/iet-chairs-m.webp" alt="IET On Campus chairs, 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">IET On Campus chairs, 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.4953">
+          <button type="button" class="gallery-btn group" data-full="./gallery/iet-yp-certificate.webp">
+            <img src="./gallery/iet-yp-certificate-m.webp" alt="The certificate itself" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">The certificate itself</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 0.7500">
+          <button type="button" class="gallery-btn group" data-full="./gallery/iit-basketball.webp">
+            <img src="./gallery/iit-basketball-m.webp" alt="Basketball at IIT" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Basketball at IIT</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.5038">
+          <button type="button" class="gallery-btn group" data-full="./gallery/iet-president-group.webp">
+            <img src="./gallery/iet-president-group-m.webp" alt="IET President’s Visit to Sri Lanka, 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">IET President’s Visit to Sri Lanka, 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 0.6663">
+          <button type="button" class="gallery-btn group" data-full="./gallery/discus-setup.webp">
+            <img src="./gallery/discus-setup-m.webp" alt="Discus, a moment earlier" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Discus, a moment earlier</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.5009">
+          <button type="button" class="gallery-btn group" data-full="./gallery/sports-awards.webp">
+            <img src="./gallery/sports-awards-m.webp" alt="IIT, 2026" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">IIT, 2026</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 1.4995">
+          <button type="button" class="gallery-btn group" data-full="./gallery/maths-alumni.webp">
+            <img src="./gallery/maths-alumni-m.webp" alt="Mathematics Association alumni, Ananda College" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">Mathematics Association alumni, Ananda College</span>
+          </button>
+        </li>
+        <li class="gallery-item reveal-block" data-reveal style="--r: 0.7500">
+          <button type="button" class="gallery-btn group" data-full="./gallery/iet-forum.webp">
+            <img src="./gallery/iet-forum-m.webp" alt="IET Sri Lanka evening forum" class="media-img" loading="lazy" />
+            <span class="media-veil" aria-hidden="true"></span>
+            <span class="gallery-caption" aria-hidden="true">IET Sri Lanka evening forum</span>
+          </button>
+        </li>
+      </ul>
+
+      <p class="gallery-credits">Photographs by Hashtag, the Media Society of IIT (Anupa Vitharana, Manula Thejan, Visal Jithmin, Delain Fernando, Savindra De Alwis), Yakku (R. Fernando, Nuwina Nilanga) and Aurora.lk (Dasindu Nimnal). All rights stay with them.</p>
     </section>
 
     <!-- 9) CONTACT FOOTER -->
@@ -2051,6 +2735,14 @@
               </li>
               <li>
                 <a
+                  href="https://www.instagram.com/loku.bo_sa/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  class="footer-social-link"
+                >Instagram</a>
+              </li>
+              <li>
+                <a
                   href="mailto:bosilu09@gmail.com"
                   class="footer-social-link"
                 >Email</a>
@@ -2065,6 +2757,19 @@
       </div>
     </footer>
   </main>
+
+  <!-- GALLERY VIEWER -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer" data-lenis-prevent autofocus>
+    <img class="lightbox-img" id="lightbox-img" alt="" />
+    <div class="lightbox-bar">
+      <p class="lightbox-text"><span id="lightbox-text" aria-live="polite"></span><span class="lightbox-count" id="lightbox-count"></span></p>
+      <div class="lightbox-nav">
+        <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Previous photo">←</button>
+        <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Next photo">→</button>
+      </div>
+    </div>
+    <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close photo viewer">✕</button>
+  </dialog>
 
   <script type="module">
     /* 1. Rem-based Adaptive Grid Scale-Up (>1920px) */
@@ -2329,7 +3034,7 @@
         quote:
           "Captained as Vice Captain of the Ananda College U-18 squad and played up in U-20 to win 1st Runner-Up at the 2022 All-Island National School Tournament — earning School and Western Province Colors while now competing for IIT and Colombo Panthers, plus Shot Put and Discus Throw.",
         footer: "School & Western Province Colors · IIT Basketball · Colombo Panthers · Field Athletics",
-        pills: ["All-Island 1st Runner-Up (2022)", "U-18 Vice Captain", "IIT & Colombo Panthers", "Shot Put & Discus"],
+        pills: ["All-Island 1st Runner-Up (2022)", "U-18 Vice Captain", "Mora League 2nd Runner-Up (2026)", "IIT, Gamini House & Colombo Panthers", "Shot Put & Discus"],
         phNum: "03",
         phTag: "Colors",
         phTitle: "Court",
@@ -2355,6 +3060,7 @@
     const spotPhTitle = document.getElementById("spot-ph-title");
     const spotPhSub = document.getElementById("spot-ph-sub");
     const spotBtns = document.querySelectorAll(".spotlight-btn");
+    const spotPhotos = document.querySelectorAll(".spotlight-photo");
 
     let activeSpotIdx = -1;
 
@@ -2368,6 +3074,8 @@
         btn.classList.toggle("is-active", active);
         btn.setAttribute("aria-selected", String(active));
       });
+
+      spotPhotos.forEach((photo, i) => photo.classList.toggle("is-active", i === idx));
 
       quoteEl.classList.remove("is-playing");
       quoteEl.textContent = "";
@@ -2415,6 +3123,48 @@
     });
 
     renderSpotlight(0);
+
+    /* 8. Gallery Photo Viewer */
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxText = document.getElementById("lightbox-text");
+    const lightboxCount = document.getElementById("lightbox-count");
+    const galleryBtns = [...document.querySelectorAll(".gallery-btn")];
+    let photoIdx = 0;
+
+    function showPhoto(idx) {
+      photoIdx = (idx + galleryBtns.length) % galleryBtns.length;
+      const btn = galleryBtns[photoIdx];
+      const text = btn.querySelector("img").alt;
+      lightboxImg.src = btn.dataset.full;
+      lightboxImg.alt = text;
+      lightboxText.textContent = text;
+      lightboxCount.textContent = `${photoIdx + 1} / ${galleryBtns.length}`;
+    }
+
+    galleryBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        showPhoto(idx);
+        lightbox.showModal();
+        document.documentElement.style.overflow = "hidden";
+        if (lenis) lenis.stop();
+      });
+    });
+
+    document.getElementById("lightbox-prev").addEventListener("click", () => showPhoto(photoIdx - 1));
+    document.getElementById("lightbox-next").addEventListener("click", () => showPhoto(photoIdx + 1));
+    document.getElementById("lightbox-close").addEventListener("click", () => lightbox.close());
+
+    lightbox.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") showPhoto(photoIdx - 1);
+      if (e.key === "ArrowRight") showPhoto(photoIdx + 1);
+    });
+
+    lightbox.addEventListener("close", () => {
+      document.documentElement.style.overflow = "";
+      if (lenis) lenis.start();
+      galleryBtns[photoIdx].focus({ preventScroll: true });
+    });
   </script>
 </body>
 </html>
